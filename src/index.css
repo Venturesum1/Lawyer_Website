@@ -1,0 +1,190 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* Beige & Cream Background System */
+    --background: 40 50% 97%; /* Warm cream #FAF8F4 */
+    --foreground: 210 29% 24%; /* Deep slate #2C3E50 */
+
+    --card: 40 33% 93%; /* Beige base #F5F0E6 */
+    --card-foreground: 210 29% 24%;
+
+    --popover: 40 50% 97%;
+    --popover-foreground: 210 29% 24%;
+
+    /* Deep slate primary with gold accent */
+    --primary: 210 29% 24%; /* Deep slate */
+    --primary-foreground: 40 50% 97%;
+
+    --secondary: 40 33% 93%; /* Beige for secondary surfaces */
+    --secondary-foreground: 210 29% 24%;
+
+    --muted: 40 33% 88%;
+    --muted-foreground: 210 20% 45%;
+
+    /* Gold accent for CTAs and highlights */
+    --accent: 43 44% 58%; /* Gold #C7A961 */
+    --accent-foreground: 210 29% 24%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 40 50% 97%;
+
+    --border: 40 33% 88%;
+    --input: 40 33% 93%;
+    --ring: 43 44% 58%; /* Gold ring */
+
+    --radius: 0.5rem;
+    
+    /* Custom tokens for lawyer site */
+    --beige-base: 40 33% 93%;
+    --warm-cream: 40 50% 97%;
+    --deep-slate: 210 29% 24%;
+    --gold-accent: 43 44% 58%;
+    --gold-hover: 43 54% 50%;
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 210 29% 24%;
+    --foreground: 40 50% 97%;
+
+    --card: 210 29% 20%;
+    --card-foreground: 40 50% 97%;
+
+    --popover: 210 29% 24%;
+    --popover-foreground: 40 50% 97%;
+
+    --primary: 40 50% 97%;
+    --primary-foreground: 210 29% 24%;
+
+    --secondary: 210 29% 28%;
+    --secondary-foreground: 40 50% 97%;
+
+    --muted: 210 29% 28%;
+    --muted-foreground: 40 20% 75%;
+
+    --accent: 43 44% 58%;
+    --accent-foreground: 210 29% 24%;
+
+    --destructive: 0 62.8% 50%;
+    --destructive-foreground: 40 50% 97%;
+
+    --border: 210 29% 28%;
+    --input: 210 29% 28%;
+    --ring: 43 44% 58%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Playfair Display', serif;
+  }
+
+  /* Hero bloom animation */
+  @keyframes hero-bloom {
+    0% {
+      opacity: 0;
+      transform: scale(0.92);
+    }
+    60% {
+      transform: scale(1.02);
+    }
+    100% {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  /* Section reveal animation */
+  @keyframes section-reveal {
+    0% {
+      opacity: 0;
+      transform: translateY(24px);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Ripple effect for buttons */
+  @keyframes ripple {
+    0% {
+      transform: scale(0.95);
+    }
+    50% {
+      transform: scale(1.02);
+    }
+    100% {
+      transform: scale(1);
+    }
+  }
+
+  .animate-hero-bloom {
+    animation: hero-bloom 700ms ease-out forwards;
+  }
+
+  .animate-section-reveal {
+    animation: section-reveal 600ms ease-out forwards;
+  }
+
+  .animate-ripple {
+    animation: ripple 100ms ease-out;
+  }
+
+  /* Card hover bloom */
+  .card-bloom {
+    transition: transform 300ms ease-out, box-shadow 300ms ease-out;
+  }
+
+  .card-bloom:hover {
+    transform: scale(1.03);
+    box-shadow: 0 20px 40px -10px rgba(44, 62, 80, 0.15);
+  }
+
+  /* Respect reduced motion preferences */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  /* Smooth scroll */
+  html {
+    scroll-behavior: smooth;
+  }
+}
